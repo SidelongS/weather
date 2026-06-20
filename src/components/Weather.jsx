@@ -1,21 +1,24 @@
-const Weather = ({weather, message}) => {
+import {useSelector} from "react-redux";
+
+const Weather = () => {
+    const {weatherInfo, message} = useSelector(state => state);
+
     if (message) {
         return (
             <div className={'infoWeath'}>
                 {message}
             </div>
         )
-    } else {
-        return (
-            <div className={'infoWeath'}>
-                <p>Location: {weather.country}, {weather.city}</p>
-                <p>Temp: {weather.temp}</p>
-                <p>Pressure: {weather.pressure}</p>
-                <p>Sunset: {weather.sunset?.toLocaleTimeString()}</p>
-            </div>
-        )
     }
 
+    return (
+        <div className={'infoWeath'}>
+            <p>Location: {weatherInfo.country}, {weatherInfo.city}</p>
+            <p>Temp: {weatherInfo.temp}</p>
+            <p>Pressure: {weatherInfo.pressure}</p>
+            <p>Sunset: {weatherInfo.sunset?.toLocaleTimeString()}</p>
+        </div>
+    )
 }
 
 export default Weather;
